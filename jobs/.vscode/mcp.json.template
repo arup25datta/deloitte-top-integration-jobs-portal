@@ -1,0 +1,19 @@
+{
+  "inputs": [],
+  "servers": {
+    "azure-devops-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@azure-devops/mcp@latest",
+        "symphonyvsts",
+        "-d",
+        "core, work, work-items, search, test-plans, repositories, wiki, pipelines, advanced-security"
+      ],
+      "env": {
+        "AZURE_DEVOPS_PROJECT": "Legal Entities and Form AP Hours (TOP)"
+      }
+    }
+  }
+}

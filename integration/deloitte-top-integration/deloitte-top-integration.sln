@@ -1,0 +1,45 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.3.32929.385
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{002E3E18-23FE-45A3-AF9F-EC4DB51D16FB}"
+	ProjectSection(SolutionItems) = preProject
+		Nuget.Config = Nuget.Config
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Src", "Src", "{E068EFD0-454E-4228-9901-20336104FD9B}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "deloitte-top-integration", "deloitte-top-integration.csproj", "{B90DB4E2-F6A5-4E79-96DB-1D94C4D2DE76}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test", "Test", "{8A500D25-46A5-4735-A745-B46A92711865}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "deloitte-top-integration-test", "..\deloitte-top-integration-test\deloitte-top-integration-test.csproj", "{114C2CF4-A288-45F5-B9DD-EB4274AA8318}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B90DB4E2-F6A5-4E79-96DB-1D94C4D2DE76}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B90DB4E2-F6A5-4E79-96DB-1D94C4D2DE76}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B90DB4E2-F6A5-4E79-96DB-1D94C4D2DE76}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B90DB4E2-F6A5-4E79-96DB-1D94C4D2DE76}.Release|Any CPU.Build.0 = Release|Any CPU
+		{114C2CF4-A288-45F5-B9DD-EB4274AA8318}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{114C2CF4-A288-45F5-B9DD-EB4274AA8318}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{114C2CF4-A288-45F5-B9DD-EB4274AA8318}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{114C2CF4-A288-45F5-B9DD-EB4274AA8318}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B90DB4E2-F6A5-4E79-96DB-1D94C4D2DE76} = {E068EFD0-454E-4228-9901-20336104FD9B}
+		{8A500D25-46A5-4735-A745-B46A92711865} = {E068EFD0-454E-4228-9901-20336104FD9B}
+		{114C2CF4-A288-45F5-B9DD-EB4274AA8318} = {8A500D25-46A5-4735-A745-B46A92711865}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F13847EE-9E6C-4699-87C8-614365AB3674}
+	EndGlobalSection
+EndGlobal

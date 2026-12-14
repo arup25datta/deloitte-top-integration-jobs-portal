@@ -1,0 +1,32 @@
+{
+  "ocelot": {
+    "Routes": {
+      "le": {
+        "UpstreamPathTemplate": "/led/{everything}"
+      },
+      "hourscollection": {
+        "UpstreamPathTemplate": "/hc/{everything}"
+      },
+      "integration": {
+        "UpstreamPathTemplate": "/hub/{everything}"
+      }
+    },
+    "GlobalRouteConfiguration": {
+      "DownstreamPathTemplate": "/{everything}",
+      "DownstreamScheme": "https",
+      "UpstreamHttpMethod": [ "Get", "Post", "Put", "Delete", "Patch" ],
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      },
+      "RateLimitOptions": {
+        "ClientIdHeader": "X-Client-Id",
+        "ClientWhitelist": [],
+        "EnableRateLimiting": true,
+        "Period": "1s",
+        "PeriodTimespan": 1,
+        "Limit": 300
+      }
+    }
+    }
+} 

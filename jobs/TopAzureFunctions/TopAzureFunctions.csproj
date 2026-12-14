@@ -1,0 +1,72 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<AzureFunctionsVersion>v4</AzureFunctionsVersion>
+		<OutputType>Exe</OutputType>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<UserSecretsId>84a31c5a-d44d-40ea-804d-47e9051adbbc</UserSecretsId>
+	</PropertyGroup>
+	<ItemGroup>
+		<None Include="local.settings.json" />
+	</ItemGroup>
+	<!-- Security vulnerability overrides (WI-7509811): explicit direct references force
+	     NuGet to resolve these transitive packages to the patched 10.0.13 versions. -->
+	<ItemGroup Label="Security Vulnerability Overrides">
+		<PackageReference Include="System.Security.Cryptography.Pkcs" />
+		<PackageReference Include="System.Security.Cryptography.Xml" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Azure.Storage.Blobs" />
+		<PackageReference Include="Azure.Storage.Files.Shares" />
+		<PackageReference Include="Azure.Storage.Queues" />
+		<PackageReference Include="deloitte-top-core-framework.abstraction" />
+		<PackageReference Include="deloitte-top-core-framework.HttpClients" />
+		<PackageReference Include="deloitte-top-core-framework.infrastructure" />
+		<PackageReference Include="deloitte-top-core-framework.ServiceBus" />
+		<PackageReference Include="deloitte-top-core-framework.ServiceBusCore" />
+		<PackageReference Include="MediatR" />
+		<PackageReference Include="Microsoft.AspNetCore.DataProtection" />
+		<PackageReference Include="Microsoft.Azure.Functions.Worker" />
+		<PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Abstractions" />
+		<PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Http" />
+		<PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.ServiceBus" />
+		<PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Sql" />
+		<PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Storage" />
+		<PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Storage.Blobs" />
+		<PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Storage.Queues" />
+		<PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Timer" />
+		<PackageReference Include="Microsoft.Azure.Functions.Worker.Sdk" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="appsettings.AME.DEV.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Update="appsettings.AME.QA.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Update="appsettings.Development.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Update="appsettings.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Update="host.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Update="local.settings.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToPublishDirectory>Never</CopyToPublishDirectory>
+		</None>
+	</ItemGroup>
+	<ItemGroup>
+		<Using Include="System.Threading.ExecutionContext" Alias="ExecutionContext" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="BL\Commands\" />
+	  <Folder Include="Infrastructure\Persistence\Commands\" />
+	  <Folder Include="TopAzureFunctionsTests\BL\Services\" />
+	</ItemGroup>
+</Project>
+

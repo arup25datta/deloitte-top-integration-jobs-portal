@@ -1,0 +1,77 @@
+pool:
+  name: AME-NPD-DNES-EUS2-BUILD-POOL
+
+variables:
+  BuildConfiguration: 'release'
+  VstsFeed: "d16abb24-1046-49e9-b558-5f8507f05f2a/9a38176d-175e-42c8-b314-2b71fb976405"
+  SolutionName: "deloitte-top-portal.sln"
+  TestProjectName: "deloitte-top-portal-tests.csproj"
+  
+pr:
+  - main
+  - develop
+  - develop_N1
+  - develop_BR2
+  - develop-Aug24-release
+
+steps:
+- task: UseDotNet@2
+  displayName: "Use .Net Core sdk 10.x"
+  inputs:
+    version: 10.x
+
+- task: DotNetCoreCLI@2
+  displayName: 'dotnet restore'
+  inputs:
+    command: restore
+    projects: '**/$(SolutionName)'
+    vstsFeed: "$(VstsFeed)"
+
+- task: DotNetCoreCLI@2
+  displayName: "dotnet build"
+  inputs:
+    projects: '**/$(SolutionName)'
+    arguments: "-c $(BuildConfiguration) --no-restore"
+
+# - task: DotNetCoreCLI@2
+#   displayName: "dotnet test"
+#   inputs:
+#     command: 'test'
+#     arguments: '/p:CollectCoverage=true /p:CoverletOutputFormat=opencover /p:Include="deloitte-top-portal/Infrastructure/Services*" /p:ExcludeByFile=**/**/DependencyInjectionExtensions.cs%2c**/Infrastructure/**/*.cs%2c**/Program.cs --no-restore'
+#     projects: '**/$(SolutionName)''
+#     nobuild: true    
+
+- task: DotNetCoreCLI@2
+  displayName: "dotnet test"
+  inputs:
+    command: 'test'
+    projects: '**/$(TestProjectName)'
+    publishTestResults: false
+    nobuild: true
+    arguments: >
+      -c $(BuildConfiguration)
+      --no-restore 
+      --collect:"XPlat Code Coverage" 
+      --settings deloitte-top-portal-tests/.runsettings
+      --logger "trx"
+      --results-directory $(Agent.TempDirectory)/TestResults
+
+- task: PublishTestResults@2
+  displayName: 'Publish Tests results'
+  condition: always()
+  inputs:
+    testResultsFormat: 'VSTest'
+    testResultsFiles: '$(Agent.TempDirectory)/TestResults/**/*.trx'
+    mergeTestResults: true
+    failTaskOnFailedTests: false
+  
+- task: PublishCodeCoverageResults@2
+  displayName: 'Publish code coverage results'
+  condition: always()
+  inputs:
+    codeCoverageFormat: 'Cobertura'
+    summaryFileLocation: '$(Agent.TempDirectory)/TestResults/**/coverage.cobertura.xml'
+    pathToSources: '$(Build.SourcesDirectory)'
+    failIfCoverageEmpty: false
+
+
